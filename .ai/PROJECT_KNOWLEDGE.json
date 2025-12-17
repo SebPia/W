@@ -1,0 +1,128 @@
+{
+  "project": {
+    "name": "PM Stack Flutter",
+    "type": "Flutter Desktop Application",
+    "version": "1.0.0",
+    "description": "Local development environment manager with AI integration",
+    "repository": "pmstack-v2/pmstack_flutter"
+  },
+  "technology": {
+    "frontend": "Flutter/Dart",
+    "state_management": "Riverpod",
+    "routing": "GoRouter",
+    "local_ai": "LM Studio (OpenAI-compatible API)",
+    "databases": ["MySQL", "PostgreSQL"],
+    "terminal": "flutter_pty + xterm"
+  },
+  "architecture": {
+    "pattern": "Feature-based + Plugin system",
+    "directories": {
+      "lib/cli/": "CLI commands and services",
+      "lib/features/": "Core feature modules",
+      "lib/plugins/": "Plugin modules (AI, Git, Docker, etc.)",
+      "lib/screens/": "Main application screens",
+      "lib/widgets/": "Reusable UI components",
+      "lib/services/": "Core services",
+      "lib/routes/": "Navigation configuration",
+      "bin/": "CLI entry points",
+      "docs/": "Documentation"
+    }
+  },
+  "plugins": {
+    "ai": {
+      "description": "AI Assistant with multi-provider support",
+      "providers": ["LM Studio", "OpenAI", "Claude", "Groq", "Gemini"],
+      "default_provider": "LM Studio",
+      "location": "lib/plugins/ai/"
+    },
+    "git": {
+      "description": "Git integration",
+      "features": ["status", "commit", "push/pull", "branches", "diff"],
+      "location": "lib/plugins/git/"
+    },
+    "docker": {
+      "description": "Docker container management",
+      "features": ["container list", "start/stop", "logs"],
+      "location": "lib/plugins/docker/"
+    },
+    "terminal": {
+      "description": "Full PTY terminal",
+      "technology": "flutter_pty + xterm",
+      "location": "lib/plugins/terminal/"
+    },
+    "database": {
+      "description": "Database management",
+      "supported": ["MySQL/MariaDB", "PostgreSQL"],
+      "location": "lib/plugins/database/"
+    },
+    "code_editor": {
+      "description": "Code editor with syntax highlighting",
+      "technology": "re_editor",
+      "location": "lib/plugins/code_editor/"
+    }
+  },
+  "cli": {
+    "name": "pmstack-ai",
+    "entry_point": "bin/pmstack_ai.dart",
+    "commands": {
+      "server": ["start", "stop", "status"],
+      "model": ["list", "load", "unload", "info"],
+      "chat": "Interactive AI chat",
+      "generate": ["code", "test", "docs"],
+      "project": ["analyze", "build", "ask", "context"],
+      "config": ["show", "set", "reset"]
+    }
+  },
+  "conventions": {
+    "naming": {
+      "services": "*_service.dart",
+      "screens": "*_screen.dart",
+      "widgets": "descriptive_name.dart",
+      "models": "singular_noun.dart",
+      "providers": "*_provider.dart or *_providers.dart"
+    },
+    "imports": {
+      "order": ["dart:", "package:", "relative"],
+      "style": "Prefer absolute imports with package: prefix"
+    },
+    "code_style": {
+      "max_line_length": 80,
+      "trailing_commas": true,
+      "documentation": "Required for public APIs"
+    }
+  },
+  "ai_settings": {
+    "default_url": "http://localhost:1234",
+    "default_model": "local-model",
+    "recommended_models": [
+      {
+        "name": "Qwen3 VL 30B",
+        "use_case": "Complex code generation, multi-file analysis",
+        "vram_required": "24GB+"
+      },
+      {
+        "name": "Qwen3 VL 4B",
+        "use_case": "Quick tasks, simple code",
+        "vram_required": "8GB"
+      },
+      {
+        "name": "DeepSeek Coder V2",
+        "use_case": "Pure code generation",
+        "vram_required": "20GB+"
+      }
+    ]
+  },
+  "commands_for_building": {
+    "new_service": "pmstack-ai project build service -n <name>",
+    "new_screen": "pmstack-ai project build screen -n <name>",
+    "new_widget": "pmstack-ai project build widget -n <name>",
+    "new_model": "pmstack-ai project build model -n <name>",
+    "new_plugin": "pmstack-ai project build plugin -n <name>",
+    "generate_tests": "pmstack-ai generate test <file>",
+    "generate_docs": "pmstack-ai generate docs <file>",
+    "analyze_project": "pmstack-ai project analyze",
+    "ask_question": "pmstack-ai project ask <question>"
+  },
+  "learning_notes": [],
+  "last_updated": "2025-12-17T00:00:00Z"
+}
