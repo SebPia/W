@@ -219,7 +219,9 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
         children: [
           _buildHeader(context),
           Expanded(
-            child: _isConnected ? _buildConnectedView(context) : _buildProfilesView(context),
+            child: _isConnected
+                ? _buildConnectedView(context)
+                : _buildProfilesView(context),
           ),
         ],
       ),
@@ -232,7 +234,8 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
       decoration: BoxDecoration(
         color: AppColors.surfaceThemed(context),
         border: Border(
-          bottom: BorderSide(color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
+          bottom: BorderSide(
+              color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
         ),
       ),
       child: Row(
@@ -304,7 +307,9 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                 decoration: BoxDecoration(
                   color: AppColors.surfaceThemed(context),
                   border: Border(
-                    bottom: BorderSide(color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
+                    bottom: BorderSide(
+                        color: AppColors.borderThemed(context)
+                            .withValues(alpha: 0.3)),
                   ),
                 ),
                 child: Row(
@@ -333,7 +338,8 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                     final profile = _profiles[index];
                     return _ProfileCard(
                       profile: profile,
-                      isLoading: _isLoading && _selectedProfile?.id == profile.id,
+                      isLoading:
+                          _isLoading && _selectedProfile?.id == profile.id,
                       onConnect: () => _connect(profile),
                       onDelete: () => _deleteProfile(index),
                     );
@@ -354,7 +360,8 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                 ? Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.error_outline, size: 64, color: AppColors.error),
+                      Icon(Icons.error_outline,
+                          size: 64, color: AppColors.error),
                       const SizedBox(height: 16),
                       Text(
                         'Connection Failed',
@@ -369,7 +376,9 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 32),
                         child: Text(
                           _error!,
-                          style: TextStyle(fontSize: 14, color: AppColors.textMutedThemed(context)),
+                          style: TextStyle(
+                              fontSize: 14,
+                              color: AppColors.textMutedThemed(context)),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -378,7 +387,8 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                 : Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.storage_outlined, size: 64, color: AppColors.textMutedThemed(context)),
+                      Icon(Icons.storage_outlined,
+                          size: 64, color: AppColors.textMutedThemed(context)),
                       const SizedBox(height: 16),
                       Text(
                         'Select a connection',
@@ -391,7 +401,9 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                       const SizedBox(height: 8),
                       Text(
                         'Choose a database connection to get started',
-                        style: TextStyle(fontSize: 14, color: AppColors.textMutedThemed(context)),
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: AppColors.textMutedThemed(context)),
                       ),
                     ],
                   ),
@@ -445,12 +457,76 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                 decoration: BoxDecoration(
                   color: AppColors.surfaceThemed(context),
                   border: Border(
-                    bottom: BorderSide(color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
+                    bottom: BorderSide(
+                        color: AppColors.borderThemed(context)
+                            .withValues(alpha: 0.3)),
                   ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (_databases.isNotEmpty) ...[
+                      Row(
+                        children: [
+                          Expanded(
+                            child: DropdownButtonFormField<String>(
+                              value: _selectedProfile?.database,
+                              decoration: const InputDecoration(
+                                labelText: 'Database',
+                                border: OutlineInputBorder(),
+                                isDense: true,
+                              ),
+                              items: _databases
+                                  .map(
+                                    (db) => DropdownMenuItem<String>(
+                                      value: db,
+                                      child: Text(
+                                        db,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: _isLoading
+                                  ? null
+                                  : (db) {
+                                      if (db == null) return;
+                                      _selectDatabase(db);
+                                    },
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: DropdownButtonFormField<String>(
+                              value: _selectedTable,
+                              decoration: const InputDecoration(
+                                labelText: 'Table',
+                                border: OutlineInputBorder(),
+                                isDense: true,
+                              ),
+                              items: _tables
+                                  .map(
+                                    (t) => DropdownMenuItem<String>(
+                                      value: t,
+                                      child: Text(
+                                        t,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: (_isLoading || _tables.isEmpty)
+                                  ? null
+                                  : (table) {
+                                      if (table == null) return;
+                                      _selectTable(table);
+                                    },
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                    ],
                     TextField(
                       controller: _queryController,
                       decoration: InputDecoration(
@@ -475,13 +551,15 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                               ? const SizedBox(
                                   width: 16,
                                   height: 16,
-                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                  child:
+                                      CircularProgressIndicator(strokeWidth: 2),
                                 )
                               : const Icon(Icons.play_arrow, size: 18),
                           label: Text(_isExecuting ? 'Running...' : 'Execute'),
                         ),
                         const Spacer(),
-                        if (_queryResult != null && _queryResult!.executionTime != null)
+                        if (_queryResult != null &&
+                            _queryResult!.executionTime != null)
                           Text(
                             '${_queryResult!.executionTime!.inMilliseconds}ms',
                             style: TextStyle(
@@ -526,7 +604,9 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
             decoration: BoxDecoration(
               color: AppColors.surfaceThemed(context),
               border: Border(
-                bottom: BorderSide(color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
+                bottom: BorderSide(
+                    color:
+                        AppColors.borderThemed(context).withValues(alpha: 0.3)),
               ),
             ),
             child: Row(
@@ -554,14 +634,19 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                 return InkWell(
                   onTap: () => onItemSelected(item),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    color: isSelected ? AppColors.accentPurple.withValues(alpha: 0.1) : null,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    color: isSelected
+                        ? AppColors.accentPurple.withValues(alpha: 0.1)
+                        : null,
                     child: Row(
                       children: [
                         Icon(
                           icon,
                           size: 14,
-                          color: isSelected ? AppColors.accentPurple : AppColors.textMutedThemed(context),
+                          color: isSelected
+                              ? AppColors.accentPurple
+                              : AppColors.textMutedThemed(context),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -569,8 +654,12 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                             item,
                             style: TextStyle(
                               fontSize: 13,
-                              color: isSelected ? AppColors.accentPurple : AppColors.textPrimaryThemed(context),
-                              fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
+                              color: isSelected
+                                  ? AppColors.accentPurple
+                                  : AppColors.textPrimaryThemed(context),
+                              fontWeight: isSelected
+                                  ? FontWeight.w500
+                                  : FontWeight.normal,
                             ),
                           ),
                         ),
@@ -612,7 +701,9 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
           const SizedBox(height: 12),
           Container(
             decoration: BoxDecoration(
-              border: Border.all(color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
+              border: Border.all(
+                  color:
+                      AppColors.borderThemed(context).withValues(alpha: 0.3)),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Table(
@@ -623,13 +714,16 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                 3: FlexColumnWidth(1),
               },
               border: TableBorder(
-                horizontalInside: BorderSide(color: AppColors.borderThemed(context).withValues(alpha: 0.2)),
+                horizontalInside: BorderSide(
+                    color:
+                        AppColors.borderThemed(context).withValues(alpha: 0.2)),
               ),
               children: [
                 TableRow(
                   decoration: BoxDecoration(
                     color: AppColors.surfaceThemed(context),
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
+                    borderRadius:
+                        const BorderRadius.vertical(top: Radius.circular(8)),
                   ),
                   children: [
                     _buildTableHeader(context, 'Column'),
@@ -640,7 +734,8 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                 ),
                 ..._columns.map((col) => TableRow(
                       children: [
-                        _buildTableCell(context, col.name, isBold: col.isPrimaryKey),
+                        _buildTableCell(context, col.name,
+                            isBold: col.isPrimaryKey),
                         _buildTableCell(context, col.type),
                         _buildTableCell(context, col.nullable ? 'YES' : 'NO'),
                         _buildTableCell(context, col.key ?? ''),
@@ -668,7 +763,8 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
     );
   }
 
-  Widget _buildTableCell(BuildContext context, String text, {bool isBold = false}) {
+  Widget _buildTableCell(BuildContext context, String text,
+      {bool isBold = false}) {
     return Padding(
       padding: const EdgeInsets.all(12),
       child: Text(
@@ -731,7 +827,8 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
             scrollDirection: Axis.horizontal,
             child: SingleChildScrollView(
               child: DataTable(
-                headingRowColor: WidgetStateProperty.all(AppColors.surfaceThemed(context)),
+                headingRowColor:
+                    WidgetStateProperty.all(AppColors.surfaceThemed(context)),
                 columns: result.columns
                     .map((col) => DataColumn(
                           label: Text(
@@ -752,7 +849,8 @@ class _DatabaseScreenState extends ConsumerState<DatabaseScreen> {
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontFamily: 'JetBrains Mono',
-                                        color: AppColors.textPrimaryThemed(context),
+                                        color: AppColors.textPrimaryThemed(
+                                            context),
                                       ),
                                     ),
                                   ))
@@ -822,7 +920,8 @@ class _ProfileCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surfaceThemed(context),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
+        border: Border.all(
+            color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
       ),
       child: InkWell(
         onTap: isLoading ? null : onConnect,
@@ -935,8 +1034,10 @@ class _AddProfileDialogState extends State<_AddProfileDialog> {
         host: _hostController.text,
         port: int.parse(_portController.text),
         username: _usernameController.text,
-        password: _passwordController.text.isEmpty ? null : _passwordController.text,
-        database: _databaseController.text.isEmpty ? null : _databaseController.text,
+        password:
+            _passwordController.text.isEmpty ? null : _passwordController.text,
+        database:
+            _databaseController.text.isEmpty ? null : _databaseController.text,
       );
       widget.onSave(profile);
       Navigator.pop(context);
@@ -958,7 +1059,8 @@ class _AddProfileDialogState extends State<_AddProfileDialog> {
                 value: _type,
                 decoration: const InputDecoration(labelText: 'Database Type'),
                 items: DatabaseType.values
-                    .map((t) => DropdownMenuItem(value: t, child: Text(t.label)))
+                    .map(
+                        (t) => DropdownMenuItem(value: t, child: Text(t.label)))
                     .toList(),
                 onChanged: (value) {
                   if (value != null) {
@@ -1010,7 +1112,8 @@ class _AddProfileDialogState extends State<_AddProfileDialog> {
               const SizedBox(height: 12),
               TextFormField(
                 controller: _databaseController,
-                decoration: const InputDecoration(labelText: 'Database (optional)'),
+                decoration:
+                    const InputDecoration(labelText: 'Database (optional)'),
               ),
             ],
           ),

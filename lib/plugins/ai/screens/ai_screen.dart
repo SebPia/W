@@ -237,7 +237,7 @@ class _AIScreenState extends ConsumerState<AIScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.background,
+      color: AppColors.backgroundThemed(context),
       child: Column(
         children: [
           _buildHeader(),
@@ -257,10 +257,10 @@ class _AIScreenState extends ConsumerState<AIScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceThemed(context),
         border: Border(
           bottom: BorderSide(
-            color: AppColors.border.withValues(alpha: 0.3),
+            color: AppColors.borderThemed(context).withValues(alpha: 0.3),
           ),
         ),
       ),
@@ -277,7 +277,7 @@ class _AIScreenState extends ConsumerState<AIScreen> {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+              color: AppColors.textPrimaryThemed(context),
             ),
           ),
           const SizedBox(width: 16),
@@ -333,7 +333,7 @@ class _AIScreenState extends ConsumerState<AIScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       decoration: BoxDecoration(
-        color: AppColors.surfaceLight,
+        color: AppColors.surfaceThemed(context),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -355,7 +355,7 @@ class _AIScreenState extends ConsumerState<AIScreen> {
                   Icon(
                     _getProviderIcon(provider),
                     size: 14,
-                    color: isSelected ? Colors.white : AppColors.textSecondary,
+                    color: isSelected ? Colors.white : AppColors.textSecondaryThemed(context),
                   ),
                   const SizedBox(width: 6),
                   Text(
@@ -363,7 +363,7 @@ class _AIScreenState extends ConsumerState<AIScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
-                      color: isSelected ? Colors.white : AppColors.textSecondary,
+                      color: isSelected ? Colors.white : AppColors.textSecondaryThemed(context),
                     ),
                   ),
                 ],
@@ -398,7 +398,7 @@ class _AIScreenState extends ConsumerState<AIScreen> {
           Icon(
             Icons.chat_bubble_outline_rounded,
             size: 64,
-            color: AppColors.textMuted,
+            color: AppColors.textMutedThemed(context),
           ),
           const SizedBox(height: 16),
           Text(
@@ -406,7 +406,7 @@ class _AIScreenState extends ConsumerState<AIScreen> {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w500,
-              color: AppColors.textSecondary,
+              color: AppColors.textSecondaryThemed(context),
             ),
           ),
           const SizedBox(height: 8),
@@ -416,7 +416,7 @@ class _AIScreenState extends ConsumerState<AIScreen> {
                 : _getSetupHint(),
             style: TextStyle(
               fontSize: 14,
-              color: AppColors.textMuted,
+              color: AppColors.textMutedThemed(context),
             ),
             textAlign: TextAlign.center,
           ),
@@ -475,7 +475,7 @@ class _AIScreenState extends ConsumerState<AIScreen> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppColors.surface,
+              color: AppColors.surfaceThemed(context),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
@@ -494,7 +494,7 @@ class _AIScreenState extends ConsumerState<AIScreen> {
                   'Thinking...',
                   style: TextStyle(
                     fontSize: 13,
-                    color: AppColors.textSecondary,
+                    color: AppColors.textSecondaryThemed(context),
                   ),
                 ),
               ],
@@ -538,10 +538,10 @@ class _AIScreenState extends ConsumerState<AIScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceThemed(context),
         border: Border(
           top: BorderSide(
-            color: AppColors.border.withValues(alpha: 0.3),
+            color: AppColors.borderThemed(context).withValues(alpha: 0.3),
           ),
         ),
       ),
@@ -623,7 +623,7 @@ class _MessageBubble extends StatelessWidget {
               decoration: BoxDecoration(
                 color: isUser
                     ? AppColors.accentBlue.withValues(alpha: 0.2)
-                    : AppColors.surface,
+                    : AppColors.surfaceThemed(context),
                 borderRadius: BorderRadius.only(
                   topLeft: const Radius.circular(16),
                   topRight: const Radius.circular(16),
@@ -633,14 +633,14 @@ class _MessageBubble extends StatelessWidget {
                 border: Border.all(
                   color: isUser
                       ? AppColors.accentBlue.withValues(alpha: 0.3)
-                      : AppColors.border.withValues(alpha: 0.3),
+                      : AppColors.borderThemed(context).withValues(alpha: 0.3),
                 ),
               ),
               child: SelectableText(
                 message.content,
                 style: TextStyle(
                   fontSize: 14,
-                  color: AppColors.textPrimary,
+                  color: AppColors.textPrimaryThemed(context),
                   height: 1.4,
                 ),
               ),

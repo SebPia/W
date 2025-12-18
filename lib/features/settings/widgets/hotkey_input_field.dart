@@ -206,7 +206,7 @@ class _HotkeyInputFieldState extends State<HotkeyInputField> {
                 border: Border.all(
                   color: _isCapturing
                       ? theme.colorScheme.primary
-                      : theme.colorScheme.outline.withOpacity(0.5),
+                      : theme.colorScheme.outline.withValues(alpha: 0.5),
                   width: _isCapturing ? 2 : 1,
                 ),
               ),
@@ -222,7 +222,8 @@ class _HotkeyInputFieldState extends State<HotkeyInputField> {
                             ? theme.colorScheme.onPrimaryContainer
                             : widget.enabled
                                 ? theme.colorScheme.onSurface
-                                : theme.colorScheme.onSurface.withOpacity(0.5),
+                                : theme.colorScheme.onSurface
+                                    .withValues(alpha: 0.5),
                       ),
                     ),
                   ),
@@ -237,7 +238,7 @@ class _HotkeyInputFieldState extends State<HotkeyInputField> {
                     Icon(
                       Icons.keyboard,
                       size: 18,
-                      color: theme.colorScheme.onSurface.withOpacity(0.5),
+                      color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
                     ),
                 ],
               ),

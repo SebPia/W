@@ -252,33 +252,90 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     final showMinimap = settings.valueOrNull?.editorMinimap ?? true;
 
     return Container(
-      color: AppColors.background,
+      color: AppColors.backgroundThemed(context),
       child: Column(
         children: [
+          // Toolbar
+          _buildToolbar(context),
           // Tab bar
-          _buildTabBar(),
+          _buildTabBar(context),
           // Find & Replace bar
-          if (_showFindReplace) _buildFindReplaceBar(),
+          if (_showFindReplace) _buildFindReplaceBar(context),
           // Editor
           Expanded(
             child: _tabs.isEmpty
-                ? _buildEmptyState()
-                : _buildEditor(fontSize, showMinimap),
+                ? _buildEmptyState(context)
+                : _buildEditor(context, fontSize, showMinimap),
           ),
           // Status bar
-          _buildStatusBar(),
+          _buildStatusBar(context),
         ],
       ),
     );
   }
 
-  Widget _buildTabBar() {
+  Widget _buildToolbar(BuildContext context) {
     return Container(
       height: 40,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceThemed(context),
         border: Border(
-          bottom: BorderSide(color: AppColors.border.withValues(alpha: 0.3)),
+          bottom: BorderSide(color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.code, size: 18, color: AppColors.accentBlue),
+          const SizedBox(width: 8),
+          Text(
+            'Code Editor',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimaryThemed(context),
+            ),
+          ),
+          const Spacer(),
+          // Quick actions
+          _buildToolbarButton(context, Icons.folder_open, 'Open File', () {}),
+          _buildToolbarButton(context, Icons.save, 'Save All', () {
+            for (int i = 0; i < _tabs.length; i++) {
+              if (_tabs[i].tab.isModified) _saveTab(i);
+            }
+          }),
+          const VerticalDivider(width: 16),
+          _buildToolbarButton(context, Icons.undo, 'Undo', () {}),
+          _buildToolbarButton(context, Icons.redo, 'Redo', () {}),
+          const VerticalDivider(width: 16),
+          _buildToolbarButton(context, Icons.format_indent_increase, 'Format', () {}),
+          _buildToolbarButton(context, Icons.wrap_text, 'Toggle Wrap', () {
+            ref.read(settingsProvider.notifier).updateSettings(
+              (s) => s.copyWith(editorWordWrap: !(s.editorWordWrap)),
+            );
+          }),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildToolbarButton(BuildContext context, IconData icon, String tooltip, VoidCallback onPressed) {
+    return IconButton(
+      onPressed: onPressed,
+      icon: Icon(icon, size: 18),
+      tooltip: tooltip,
+      color: AppColors.textSecondaryThemed(context),
+      splashRadius: 16,
+    );
+  }
+
+  Widget _buildTabBar(BuildContext context) {
+    return Container(
+      height: 36,
+      decoration: BoxDecoration(
+        color: AppColors.surfaceThemed(context),
+        border: Border(
+          bottom: BorderSide(color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
         ),
       ),
       child: Row(
@@ -326,13 +383,13 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     );
   }
 
-  Widget _buildFindReplaceBar() {
+  Widget _buildFindReplaceBar(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceThemed(context),
         border: Border(
-          bottom: BorderSide(color: AppColors.border.withValues(alpha: 0.3)),
+          bottom: BorderSide(color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
         ),
       ),
       child: Row(
@@ -368,7 +425,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           if (_searchResults.isNotEmpty)
             Text(
               '${_currentResultIndex + 1}/${_searchResults.length}',
-              style: TextStyle(fontSize: 12, color: AppColors.textMuted),
+              style: TextStyle(fontSize: 12, color: AppColors.textMutedThemed(context)),
             ),
           IconButton(
             onPressed: _findPrevious,
@@ -399,19 +456,19 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.code, size: 64, color: AppColors.textMuted),
+          Icon(Icons.code, size: 64, color: AppColors.textMutedThemed(context)),
           const SizedBox(height: 16),
           Text(
             'No files open',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w500,
-              color: AppColors.textSecondary,
+              color: AppColors.textSecondaryThemed(context),
             ),
           ),
           const SizedBox(height: 24),
@@ -425,7 +482,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     );
   }
 
-  Widget _buildEditor(int fontSize, bool showMinimap) {
+  Widget _buildEditor(BuildContext context, int fontSize, bool showMinimap) {
     final tabData = _tabs[_activeTabIndex];
 
     return Focus(
@@ -459,14 +516,14 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
         style: CodeEditorStyle(
           fontSize: fontSize.toDouble(),
           fontFamily: 'JetBrains Mono',
-          backgroundColor: AppColors.background,
-          textColor: AppColors.textPrimary,
+          backgroundColor: AppColors.backgroundThemed(context),
+          textColor: AppColors.textPrimaryThemed(context),
           cursorColor: AppColors.accentBlue,
           selectionColor: AppColors.accentBlue.withValues(alpha: 0.3),
         ),
         wordWrap: ref.watch(settingsProvider).valueOrNull?.editorWordWrap ?? true,
         onChanged: (code) => _onContentChanged(_activeTabIndex),
-        indicatorBuilder: (context, editingController, chunkController, notifier) {
+        indicatorBuilder: (ctx, editingController, chunkController, notifier) {
           return Row(
             children: [
               DefaultCodeLineNumber(
@@ -485,7 +542,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     );
   }
 
-  Widget _buildStatusBar() {
+  Widget _buildStatusBar(BuildContext context) {
     if (_tabs.isEmpty) return const SizedBox.shrink();
 
     final tabData = _tabs[_activeTabIndex];
@@ -494,27 +551,27 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
       height: 24,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceThemed(context),
         border: Border(
-          top: BorderSide(color: AppColors.border.withValues(alpha: 0.3)),
+          top: BorderSide(color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
         ),
       ),
       child: Row(
         children: [
           Text(
             tabData.tab.language ?? 'Plain Text',
-            style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+            style: TextStyle(fontSize: 11, color: AppColors.textMutedThemed(context)),
           ),
           const SizedBox(width: 16),
           Text(
             'UTF-8',
-            style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+            style: TextStyle(fontSize: 11, color: AppColors.textMutedThemed(context)),
           ),
           const Spacer(),
           if (tabData.tab.filePath.isNotEmpty)
             Text(
               tabData.tab.filePath,
-              style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+              style: TextStyle(fontSize: 11, color: AppColors.textMutedThemed(context)),
               overflow: TextOverflow.ellipsis,
             ),
         ],
@@ -557,7 +614,7 @@ class _EditorTab extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
-          color: isActive ? AppColors.background : Colors.transparent,
+          color: isActive ? AppColors.backgroundThemed(context) : Colors.transparent,
           border: Border(
             bottom: BorderSide(
               color: isActive ? AppColors.accentBlue : Colors.transparent,
@@ -571,14 +628,14 @@ class _EditorTab extends StatelessWidget {
             Icon(
               Icons.description_outlined,
               size: 14,
-              color: isActive ? AppColors.accentBlue : AppColors.textMuted,
+              color: isActive ? AppColors.accentBlue : AppColors.textMutedThemed(context),
             ),
             const SizedBox(width: 6),
             Text(
               fileName,
               style: TextStyle(
                 fontSize: 12,
-                color: isActive ? AppColors.textPrimary : AppColors.textSecondary,
+                color: isActive ? AppColors.textPrimaryThemed(context) : AppColors.textSecondaryThemed(context),
                 fontWeight: isActive ? FontWeight.w500 : FontWeight.normal,
               ),
             ),
@@ -599,7 +656,7 @@ class _EditorTab extends StatelessWidget {
               child: Icon(
                 Icons.close,
                 size: 14,
-                color: AppColors.textMuted,
+                color: AppColors.textMutedThemed(context),
               ),
             ),
           ],

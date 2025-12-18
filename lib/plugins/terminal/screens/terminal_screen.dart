@@ -142,11 +142,12 @@ class _TerminalScreenState extends ConsumerState<TerminalScreen> {
       child: Focus(
         autofocus: true,
         child: Container(
-          color: AppColors.background,
+          color: AppColors.backgroundThemed(context),
           child: Column(
             children: [
               // Tab bar
               _TerminalTabBar(
+                context: context,
                 sessions: _sessions,
                 activeIndex: _activeTabIndex,
                 onTabSelected: (index) {
@@ -184,6 +185,7 @@ class _TerminalScreenState extends ConsumerState<TerminalScreen> {
 /// Tab bar for terminal sessions
 class _TerminalTabBar extends StatelessWidget {
   const _TerminalTabBar({
+    required this.context,
     required this.sessions,
     required this.activeIndex,
     required this.onTabSelected,
@@ -192,6 +194,7 @@ class _TerminalTabBar extends StatelessWidget {
     required this.onNewTabWithPreset,
   });
 
+  final BuildContext context;
   final List<TerminalSession> sessions;
   final int activeIndex;
   final ValueChanged<int> onTabSelected;
@@ -200,13 +203,13 @@ class _TerminalTabBar extends StatelessWidget {
   final ValueChanged<TerminalPreset> onNewTabWithPreset;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext ctx) {
     return Container(
       height: 40,
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceThemed(context),
         border: Border(
-          bottom: BorderSide(color: AppColors.border.withValues(alpha: 0.3)),
+          bottom: BorderSide(color: AppColors.borderThemed(context).withValues(alpha: 0.3)),
         ),
       ),
       child: Row(
@@ -222,6 +225,7 @@ class _TerminalTabBar extends StatelessWidget {
                 final preset = session.preset;
 
                 return _TerminalTab(
+                  context: context,
                   label: preset?.name ?? 'Terminal ${index + 1}',
                   icon: preset?.icon ?? Icons.terminal_rounded,
                   color: preset?.color ?? AppColors.accentGreen,
@@ -271,7 +275,7 @@ class _TerminalTabBar extends StatelessWidget {
                             preset.description!,
                             style: TextStyle(
                               fontSize: 11,
-                              color: AppColors.textMuted,
+                              color: AppColors.textMutedThemed(context),
                             ),
                           ),
                       ],
@@ -281,7 +285,7 @@ class _TerminalTabBar extends StatelessWidget {
               )),
             ],
             tooltip: 'New terminal',
-            icon: Icon(Icons.add, size: 18, color: AppColors.textSecondary),
+            icon: Icon(Icons.add, size: 18, color: AppColors.textSecondaryThemed(context)),
           ),
           const SizedBox(width: 8),
         ],
@@ -293,6 +297,7 @@ class _TerminalTabBar extends StatelessWidget {
 /// Single terminal tab
 class _TerminalTab extends StatelessWidget {
   const _TerminalTab({
+    required this.context,
     required this.label,
     required this.isActive,
     required this.onTap,
@@ -301,6 +306,7 @@ class _TerminalTab extends StatelessWidget {
     this.onClose,
   });
 
+  final BuildContext context;
   final String label;
   final bool isActive;
   final VoidCallback onTap;
@@ -309,7 +315,7 @@ class _TerminalTab extends StatelessWidget {
   final VoidCallback? onClose;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext ctx) {
     final activeColor = color ?? AppColors.accentGreen;
 
     return GestureDetector(
@@ -317,7 +323,7 @@ class _TerminalTab extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
-          color: isActive ? AppColors.background : Colors.transparent,
+          color: isActive ? AppColors.backgroundThemed(context) : Colors.transparent,
           border: Border(
             bottom: BorderSide(
               color: isActive ? activeColor : Colors.transparent,
@@ -331,7 +337,7 @@ class _TerminalTab extends StatelessWidget {
             Icon(
               icon,
               size: 14,
-              color: isActive ? activeColor : AppColors.textMuted,
+              color: isActive ? activeColor : AppColors.textMutedThemed(context),
             ),
             const SizedBox(width: 6),
             Text(
@@ -339,8 +345,8 @@ class _TerminalTab extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12,
                 color: isActive
-                    ? AppColors.textPrimary
-                    : AppColors.textSecondary,
+                    ? AppColors.textPrimaryThemed(context)
+                    : AppColors.textSecondaryThemed(context),
                 fontWeight: isActive ? FontWeight.w500 : FontWeight.normal,
               ),
             ),
@@ -348,7 +354,7 @@ class _TerminalTab extends StatelessWidget {
               const SizedBox(width: 8),
               GestureDetector(
                 onTap: onClose,
-                child: Icon(Icons.close, size: 14, color: AppColors.textMuted),
+                child: Icon(Icons.close, size: 14, color: AppColors.textMutedThemed(context)),
               ),
             ],
           ],
@@ -370,20 +376,20 @@ class _EmptyState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.terminal_rounded, size: 64, color: AppColors.textMuted),
+          Icon(Icons.terminal_rounded, size: 64, color: AppColors.textMutedThemed(context)),
           const SizedBox(height: 16),
           Text(
             'No terminals open',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w500,
-              color: AppColors.textSecondary,
+              color: AppColors.textSecondaryThemed(context),
             ),
           ),
           const SizedBox(height: 8),
           Text(
             'Create a new terminal to get started',
-            style: TextStyle(fontSize: 14, color: AppColors.textMuted),
+            style: TextStyle(fontSize: 14, color: AppColors.textMutedThemed(context)),
           ),
           const SizedBox(height: 24),
           FilledButton.icon(

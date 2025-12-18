@@ -8,7 +8,9 @@ enum PluginCategory {
   aiTools('AI Tools', Icons.auto_awesome_rounded),
   development('Development', Icons.code_rounded),
   fileTools('File Tools', Icons.folder_rounded),
-  security('Security', Icons.security_rounded);
+  security('Security', Icons.security_rounded),
+  collaboration('Collaboration', Icons.groups_rounded),
+  content('Content', Icons.edit_document);
 
   const PluginCategory(this.label, this.icon);
   final String label;
@@ -310,6 +312,34 @@ class AvailablePlugins {
       author: 'Groq',
       website: 'https://groq.com/',
       permissions: [PluginPermission.network, PluginPermission.fileAccess],
+    ),
+
+    // ==========================================
+    // COLLABORATION
+    // ==========================================
+    PluginInfo(
+      id: 'screen-share',
+      name: 'Screen Share',
+      description: 'Share your screen with mobile devices on LAN. Remote control via touch',
+      version: '1.0.0',
+      category: PluginCategory.collaboration,
+      icon: Icons.screen_share_rounded,
+      isPremium: true,
+      permissions: [PluginPermission.network, PluginPermission.shell],
+    ),
+
+    // ==========================================
+    // CONTENT
+    // ==========================================
+    PluginInfo(
+      id: 'block-editor',
+      name: 'Block Editor',
+      description: 'Visual page builder with drag-and-drop components, responsive preview',
+      version: '1.0.0',
+      category: PluginCategory.content,
+      icon: Icons.dashboard_customize_rounded,
+      isPremium: false,
+      permissions: [PluginPermission.fileAccess],
     ),
   ];
 

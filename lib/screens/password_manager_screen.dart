@@ -1109,6 +1109,8 @@ class _KeePassImportDialogState extends State<_KeePassImportDialog> {
       allowMultiple: false,
     );
 
+    if (!mounted) return;
+
     if (result != null && result.files.isNotEmpty) {
       setState(() {
         _selectedFilePath = result.files.first.path;
@@ -1134,6 +1136,7 @@ class _KeePassImportDialogState extends State<_KeePassImportDialog> {
     try {
       final file = File(_selectedFilePath!);
       final content = await file.readAsString();
+      if (!mounted) return;
       final lines = const LineSplitter().convert(content);
 
       if (lines.isEmpty) {
@@ -1146,11 +1149,16 @@ class _KeePassImportDialogState extends State<_KeePassImportDialog> {
 
       // Parse CSV header to find columns
       final header = _parseCSVLine(lines[0]);
-      final titleIdx = _findColumn(header, ['Title', 'title', 'Name', 'name', 'URL', 'url']);
-      final userIdx = _findColumn(header, ['Username', 'username', 'User', 'user', 'Login', 'login']);
-      final passIdx = _findColumn(header, ['Password', 'password', 'Pass', 'pass']);
-      final urlIdx = _findColumn(header, ['URL', 'url', 'Website', 'website', 'Link', 'link']);
-      final notesIdx = _findColumn(header, ['Notes', 'notes', 'Comment', 'comment']);
+      final titleIdx =
+          _findColumn(header, ['Title', 'title', 'Name', 'name', 'URL', 'url']);
+      final userIdx = _findColumn(
+          header, ['Username', 'username', 'User', 'user', 'Login', 'login']);
+      final passIdx =
+          _findColumn(header, ['Password', 'password', 'Pass', 'pass']);
+      final urlIdx = _findColumn(
+          header, ['URL', 'url', 'Website', 'website', 'Link', 'link']);
+      final notesIdx =
+          _findColumn(header, ['Notes', 'notes', 'Comment', 'comment']);
 
       final credentials = <StoredCredential>[];
 
@@ -1160,11 +1168,15 @@ class _KeePassImportDialogState extends State<_KeePassImportDialog> {
         final row = _parseCSVLine(lines[i]);
         if (row.length <= (passIdx ?? 0)) continue;
 
-        final title = titleIdx != null && titleIdx < row.length ? row[titleIdx] : '';
-        final username = userIdx != null && userIdx < row.length ? row[userIdx] : '';
-        final password = passIdx != null && passIdx < row.length ? row[passIdx] : '';
+        final title =
+            titleIdx != null && titleIdx < row.length ? row[titleIdx] : '';
+        final username =
+            userIdx != null && userIdx < row.length ? row[userIdx] : '';
+        final password =
+            passIdx != null && passIdx < row.length ? row[passIdx] : '';
         final url = urlIdx != null && urlIdx < row.length ? row[urlIdx] : title;
-        final notes = notesIdx != null && notesIdx < row.length ? row[notesIdx] : null;
+        final notes =
+            notesIdx != null && notesIdx < row.length ? row[notesIdx] : null;
 
         if (username.isNotEmpty || password.isNotEmpty) {
           credentials.add(StoredCredential(
@@ -1184,6 +1196,7 @@ class _KeePassImportDialogState extends State<_KeePassImportDialog> {
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _error = 'Error parsing file: $e';
         _isLoading = false;
@@ -1226,158 +1239,188 @@ class _KeePassImportDialogState extends State<_KeePassImportDialog> {
     return AlertDialog(
       title: const Text('Import from KeePass'),
       content: SizedBox(
-        width: 500,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // File selection
-            Text(
-              'Select a KeePass export file (CSV recommended)',
-              style: TextStyle(
-                fontSize: 13,
-                color: AppColors.textSecondaryThemed(context),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.borderThemed(context)),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      _selectedFilePath?.split('/').last ?? 'No file selected',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: _selectedFilePath != null
-                            ? AppColors.textPrimaryThemed(context)
-                            : AppColors.textMutedThemed(context),
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                FilledButton.icon(
-                  onPressed: _pickFile,
-                  icon: const Icon(Icons.folder_open, size: 18),
-                  label: const Text('Browse'),
-                ),
-              ],
-            ),
-
-            // Password field for KDBX
-            if (_selectedFilePath?.endsWith('.kdbx') == true) ...[
-              const SizedBox(height: 16),
-              TextField(
-                controller: _passwordController,
-                obscureText: true,
-                decoration: InputDecoration(
-                  labelText: 'Master Password',
-                  border: const OutlineInputBorder(),
-                  suffixIcon: IconButton(
-                    icon: const Icon(Icons.lock_open),
-                    onPressed: () {
-                      // TODO: Decrypt KDBX
-                      setState(() {
-                        _error = 'KDBX decryption not yet implemented. Please export to CSV from KeePass.';
-                      });
-                    },
-                  ),
+        width: 520,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 560),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Select a KeePass export file (CSV recommended)',
+                style: TextStyle(
+                  fontSize: 13,
+                  color: AppColors.textSecondaryThemed(context),
                 ),
               ),
-            ],
-
-            // Error message
-            if (_error != null) ...[
               const SizedBox(height: 12),
               Container(
-                padding: const EdgeInsets.all(12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 decoration: BoxDecoration(
-                  color: AppColors.errorBg,
-                  borderRadius: BorderRadius.circular(8),
+                  color: AppColors.surfaceThemed(context),
+                  border: Border.all(
+                    color:
+                        AppColors.borderThemed(context).withValues(alpha: 0.6),
+                  ),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.error_outline, color: AppColors.error, size: 18),
-                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        _error!,
-                        style: TextStyle(fontSize: 12, color: AppColors.error),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-
-            // Loading
-            if (_isLoading) ...[
-              const SizedBox(height: 16),
-              const Center(child: CircularProgressIndicator()),
-            ],
-
-            // Parsed credentials preview
-            if (_parsedCredentials.isNotEmpty) ...[
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: AppColors.successBg,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  children: [
-                    Icon(Icons.check_circle, color: AppColors.success, size: 18),
-                    const SizedBox(width: 8),
-                    Text(
-                      '${_parsedCredentials.length} credentials found',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.success,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxHeight: 200),
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: _parsedCredentials.length,
-                  itemBuilder: (context, index) {
-                    final cred = _parsedCredentials[index];
-                    return ListTile(
-                      dense: true,
-                      leading: Icon(
-                        Icons.vpn_key,
-                        size: 18,
-                        color: AppColors.textMutedThemed(context),
-                      ),
-                      title: Text(
-                        cred.url,
-                        style: const TextStyle(fontSize: 13),
-                      ),
-                      subtitle: Text(
-                        cred.username,
+                        _selectedFilePath?.split('/').last ??
+                            'No file selected',
                         style: TextStyle(
-                          fontSize: 11,
-                          color: AppColors.textMutedThemed(context),
+                          fontSize: 13,
+                          color: _selectedFilePath != null
+                              ? AppColors.textPrimaryThemed(context)
+                              : AppColors.textMutedThemed(context),
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    OutlinedButton.icon(
+                      onPressed: _isLoading ? null : _pickFile,
+                      icon: const Icon(Icons.folder_open, size: 18),
+                      label: const Text('Browse'),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Password field for KDBX
+              if (_selectedFilePath?.endsWith('.kdbx') == true) ...[
+                const SizedBox(height: 16),
+                TextField(
+                  controller: _passwordController,
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    labelText: 'Master Password',
+                    border: const OutlineInputBorder(),
+                    suffixIcon: IconButton(
+                      icon: const Icon(Icons.lock_open),
+                      onPressed: _isLoading
+                          ? null
+                          : () {
+                              // TODO: Decrypt KDBX
+                              setState(() {
+                                _error =
+                                    'KDBX decryption not yet implemented. Please export to CSV from KeePass.';
+                              });
+                            },
+                    ),
+                  ),
+                ),
+              ],
+
+              // Error message
+              if (_error != null) ...[
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.errorBg,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.error_outline,
+                        color: AppColors.error,
+                        size: 18,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _error!,
+                          style:
+                              TextStyle(fontSize: 12, color: AppColors.error),
                         ),
                       ),
-                    );
-                  },
+                    ],
+                  ),
                 ),
-              ),
+              ],
+
+              if (_isLoading) ...[
+                const SizedBox(height: 16),
+                const Center(child: CircularProgressIndicator()),
+              ],
+
+              if (_parsedCredentials.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.successBg,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.check_circle,
+                        color: AppColors.success,
+                        size: 18,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        '${_parsedCredentials.length} credentials found',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.success,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Flexible(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: AppColors.borderThemed(context)
+                            .withValues(alpha: 0.3),
+                      ),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: ListView.separated(
+                      itemCount: _parsedCredentials.length,
+                      separatorBuilder: (_, __) => Divider(
+                        height: 1,
+                        color: AppColors.borderThemed(context)
+                            .withValues(alpha: 0.2),
+                      ),
+                      itemBuilder: (context, index) {
+                        final cred = _parsedCredentials[index];
+                        return ListTile(
+                          dense: true,
+                          leading: Icon(
+                            Icons.vpn_key,
+                            size: 18,
+                            color: AppColors.textMutedThemed(context),
+                          ),
+                          title: Text(
+                            cred.url,
+                            style: const TextStyle(fontSize: 13),
+                          ),
+                          subtitle: Text(
+                            cred.username,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: AppColors.textMutedThemed(context),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
       actions: [

@@ -29,6 +29,10 @@ import '../plugins/docker/screens/docker_screen.dart';
 import '../plugins/database/screens/database_screen.dart';
 import '../plugins/ai/screens/ai_screen.dart';
 
+// Feature screens
+import '../features/screen_sharing/screens/screen_share_screen.dart';
+import '../plugins/block_editor/screens/block_editor_screen.dart';
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/',
@@ -246,6 +250,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   projectName: name,
                 ),
               );
+            },
+          ),
+          // Screen Sharing (LAN)
+          GoRoute(
+            path: '/screen-share',
+            pageBuilder: (context, state) {
+              return const NoTransitionPage(child: ScreenShareScreen());
+            },
+          ),
+          // Block Editor
+          GoRoute(
+            path: '/block-editor',
+            pageBuilder: (context, state) {
+              return const NoTransitionPage(child: BlockEditorScreen());
             },
           ),
         ],
