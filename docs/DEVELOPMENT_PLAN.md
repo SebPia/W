@@ -265,6 +265,91 @@ class ProjectContextDetector {
 
 ---
 
+## 6. 📺 Screen Sharing (Desktop ↔ Mobile)
+
+### Cel
+Dzielenie ekranu między desktopem a telefonem - w stylu TeamViewer, bez potrzeby API zewnętrznego.
+
+### Architektura
+
+```
+┌─────────────────┐      WebSocket + WebRTC      ┌─────────────────┐
+│  Desktop App    │ ◄──────────────────────────► │  Mobile App     │
+│  (Screen Host)  │                              │  (Viewer/Control)│
+└─────────────────┘                              └─────────────────┘
+       │                                                │
+       │  Captures screen                              │  Displays stream
+       │  Sends frames                                 │  Sends input events
+       └────────────────────────────────────────────────┘
+```
+
+### Implementacja
+
+#### Desktop Screen Capture
+```dart
+// lib/features/screen_sharing/services/screen_capture_service.dart
+import 'package:screen_capturer/screen_capturer.dart';
+
+class ScreenCaptureService {
+  static Future<void> startSharing({
+    required int port,
+    int fps = 30,
+    int quality = 80,
+  }) async {
+    // Capture screen at intervals
+    // Compress frames (JPEG/WebP)
+    // Send via WebSocket
+  }
+}
+```
+
+#### WebSocket Server (Desktop)
+```dart
+// lib/features/screen_sharing/services/sharing_server.dart
+class ScreenSharingServer {
+  static Future<HttpServer> start({int port = 8766}) async {
+    // WebSocket endpoint for video stream
+    // Separate channel for input events
+    // Authentication via PIN code
+  }
+}
+```
+
+#### Mobile Viewer
+```dart
+// lib/features/screen_sharing/screens/remote_viewer_screen.dart
+class RemoteViewerScreen extends StatefulWidget {
+  // Display received frames
+  // Touch gestures → mouse events
+  // Keyboard input
+  // Pinch to zoom
+}
+```
+
+### Features
+- **Screen viewing** - Podgląd ekranu desktopa na telefonie
+- **Remote control** - Sterowanie myszką i klawiaturą
+- **PIN authentication** - Bezpieczne połączenie via 6-cyfrowy PIN
+- **Quality settings** - Regulacja jakości (WiFi vs LTE)
+- **Clipboard sync** - Synchronizacja schowka
+- **File transfer** - Przesyłanie plików między urządzeniami
+
+### Security
+- Połączenie tylko w sieci lokalnej (LAN)
+- PIN code ważny przez 5 minut
+- Opcjonalne szyfrowanie AES
+- Whitelist zaufanych urządzeń
+
+### Dependencies
+```yaml
+dependencies:
+  screen_capturer: ^0.1.0  # Desktop screen capture
+  web_socket_channel: ^2.4.0
+  image: ^4.0.0  # Frame compression
+```
+
+---
+
 ## 📅 Roadmap implementacji
 
 ### Phase 1: Core (1-2 tygodnie)
@@ -288,10 +373,18 @@ class ProjectContextDetector {
 - [ ] Detachable terminal
 - [ ] Position persistence
 
-### Phase 5: Polish (ongoing)
+### Phase 5: Screen Sharing (1-2 tygodnie)
+- [ ] Desktop screen capture service
+- [ ] WebSocket streaming server
+- [ ] Mobile viewer component
+- [ ] PIN authentication
+- [ ] Remote input handling
+
+### Phase 6: Polish (ongoing)
 - [ ] Better time tracking UI
 - [ ] Training data export
 - [ ] Analytics dashboard
+- [ ] Performance optimizations
 
 ---
 
@@ -313,6 +406,11 @@ dependencies:
 
   # mDNS for mobile discovery
   multicast_dns: ^0.3.0
+
+  # Screen sharing
+  screen_capturer: ^0.1.0  # Desktop screen capture
+  web_socket_channel: ^2.4.0
+  image: ^4.0.0  # Frame compression
 ```
 
 ### Mobile-specific considerations

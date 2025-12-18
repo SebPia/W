@@ -81,6 +81,13 @@ dependencies:
   # hotkey_manager: ^0.2.3  # Disabled due to snap/Linux build issues - can be re-enabled later
   desktop_multi_window: ^0.3.0
 
+  # Screen Sharing (LAN)
+  web_socket_channel: ^3.0.0
+  shelf: ^1.4.0
+  shelf_web_socket: ^2.0.0
+  network_info_plus: ^6.0.0
+  image: ^4.2.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

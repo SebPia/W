@@ -6,6 +6,7 @@ import 'features/theme/providers/theme_provider.dart';
 import 'theme/theme_variants.dart';
 import 'widgets/ask_ai_context_menu.dart';
 import 'features/settings/providers/installer_required_provider.dart';
+import 'plugins/terminal/widgets/bottom_terminal_overlay.dart';
 
 class App extends ConsumerWidget {
   const App({super.key});
@@ -45,6 +46,12 @@ class App extends ConsumerWidget {
         darkTheme: darkTheme,
         themeMode: themeMode,
         routerConfig: router,
+        builder: (context, child) {
+          // Wrap with bottom terminal overlay
+          return BottomTerminalOverlay(
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
       ),
     );
   }

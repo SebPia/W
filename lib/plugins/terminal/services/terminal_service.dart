@@ -122,6 +122,9 @@ class TerminalSession {
   /// Whether this session is active
   bool get isActive => _pty != null && !_disposed;
 
+  String? _error;
+  String? get error => _error;
+
   void _initialize() {
     try {
       _pty = Pty.start(
@@ -131,7 +134,10 @@ class TerminalSession {
       );
     } catch (e) {
       // PTY creation failed - likely on unsupported platform
+      _error = e.toString();
       _pty = null;
+      // ignore: avoid_print
+      print('PTY initialization failed: $e');
     }
   }
 

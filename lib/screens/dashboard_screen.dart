@@ -6,17 +6,18 @@ import '../features/projects/providers/projects_providers.dart';
 import '../theme/colors.dart';
 import '../models/service_info.dart';
 import '../services/service_api.dart';
+import '../plugins/terminal/widgets/bottom_terminal_overlay.dart';
 
-class DashboardScreen extends StatefulWidget {
+class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key, required this.serviceApi});
 
   final ServiceApi serviceApi;
 
   @override
-  State<DashboardScreen> createState() => _DashboardScreenState();
+  ConsumerState<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   ServiceApi get _serviceApi => widget.serviceApi;
 
   ServiceInfo? _info;
@@ -205,13 +206,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 12),
-              GridView.count(
-                crossAxisCount: isMobile ? 2 : 5,
-                childAspectRatio: 1,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
                 children: [
                   _ServiceCard(
                     title: 'Git',
@@ -239,8 +236,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     title: 'Terminal',
                     icon: Icons.terminal,
                     color: AppColors.categoryDevelopment,
-                    onTap: () => context.go('/terminal'),
-                    statusText: 'bash',
+                    onTap: () {
+                      // Toggle bottom terminal overlay (Ctrl+` also works)
+                      ref.read(bottomTerminalVisibleProvider.notifier).state =
+                          !ref.read(bottomTerminalVisibleProvider);
+                    },
+                    statusText: 'Ctrl+` toggle',
                   ),
                   _ServiceCard(
                     title: 'AI',
@@ -248,6 +249,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     color: AppColors.categoryAiTools,
                     onTap: () => context.go('/ai'),
                     statusText: 'LM Studio',
+                  ),
+                  _ServiceCard(
+                    title: 'Screen Share',
+                    icon: Icons.screen_share,
+                    color: AppColors.accentPurple,
+                    onTap: () => context.go('/screen-share'),
+                    statusText: 'Premium',
+                  ),
+                  _ServiceCard(
+                    title: 'Block Editor',
+                    icon: Icons.dashboard_customize,
+                    color: AppColors.accentPink,
+                    onTap: () => context.go('/block-editor'),
+                    statusText: 'Page Builder',
                   ),
                 ],
               ),

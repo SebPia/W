@@ -132,6 +132,8 @@ class _CategorySection extends StatelessWidget {
       PluginCategory.development => AppColors.categoryDevelopment,
       PluginCategory.fileTools => AppColors.categoryFileTools,
       PluginCategory.security => AppColors.categorySecurity,
+      PluginCategory.collaboration => AppColors.accentPurple,
+      PluginCategory.content => AppColors.accentPink,
     };
   }
 }
@@ -210,7 +212,8 @@ class _PluginCard extends ConsumerWidget {
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
-                                    color: Theme.of(context).colorScheme.onSurface,
+                                    color:
+                                        Theme.of(context).colorScheme.onSurface,
                                   ),
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -243,7 +246,10 @@ class _PluginCard extends ConsumerWidget {
                             'v${plugin.version}',
                             style: TextStyle(
                               fontSize: 11,
-                              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withOpacity(0.5),
                             ),
                           ),
                         ],
@@ -262,7 +268,10 @@ class _PluginCard extends ConsumerWidget {
                   plugin.description,
                   style: TextStyle(
                     fontSize: 13,
-                    color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withOpacity(0.7),
                     height: 1.4,
                   ),
                   maxLines: 2,
@@ -314,6 +323,10 @@ class _PluginCard extends ConsumerWidget {
       PluginCategory.development => AppColors.categoryDevelopment,
       PluginCategory.fileTools => AppColors.categoryFileTools,
       PluginCategory.security => AppColors.categorySecurity,
+      // TODO: Handle this case.
+      PluginCategory.collaboration => throw UnimplementedError(),
+      // TODO: Handle this case.
+      PluginCategory.content => throw UnimplementedError(),
     };
   }
 
@@ -528,7 +541,10 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                         'Enter your license key to unlock',
                         style: TextStyle(
                           fontSize: 13,
-                          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withOpacity(0.7),
                         ),
                       ),
                     ],
@@ -538,7 +554,10 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                   onPressed: () => Navigator.of(context).pop(),
                   icon: Icon(
                     Icons.close,
-                    color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withOpacity(0.5),
                   ),
                 ),
               ],
@@ -565,7 +584,11 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
               ),
               decoration: InputDecoration(
                 hintText: 'XXXX-XXXX-XXXX-XXXX',
-                hintStyle: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
+                hintStyle: TextStyle(
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withOpacity(0.5)),
                 filled: true,
                 fillColor: Theme.of(context).scaffoldBackgroundColor,
                 border: OutlineInputBorder(
@@ -580,7 +603,11 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                   borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide(color: AppColors.accentBlue),
                 ),
-                prefixIcon: Icon(Icons.key, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
+                prefixIcon: Icon(Icons.key,
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withOpacity(0.5)),
               ),
               onChanged: (value) {
                 final formatted = _formatLicenseKey(value);
@@ -611,7 +638,11 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
               style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
               decoration: InputDecoration(
                 hintText: 'your@email.com',
-                hintStyle: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
+                hintStyle: TextStyle(
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withOpacity(0.5)),
                 filled: true,
                 fillColor: Theme.of(context).scaffoldBackgroundColor,
                 border: OutlineInputBorder(
@@ -626,8 +657,11 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                   borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide(color: AppColors.accentBlue),
                 ),
-                prefixIcon:
-                    Icon(Icons.email_outlined, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
+                prefixIcon: Icon(Icons.email_outlined,
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withOpacity(0.5)),
               ),
               keyboardType: TextInputType.emailAddress,
             ),
@@ -702,7 +736,11 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                         _isLoading ? null : () => Navigator.of(context).pop(),
                     child: Text(
                       'Cancel',
-                      style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7)),
+                      style: TextStyle(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withOpacity(0.7)),
                     ),
                   ),
                 ),

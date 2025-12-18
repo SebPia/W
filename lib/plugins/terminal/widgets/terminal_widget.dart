@@ -152,27 +152,41 @@ class _TerminalWidgetState extends State<TerminalWidget> {
   Widget build(BuildContext context) {
     if (!widget.session.isActive) {
       return Container(
-        color: AppColors.background,
+        color: AppColors.backgroundThemed(context),
         child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.terminal_rounded,
-                size: 48,
-                color: AppColors.textMuted,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Terminal not available',
-                style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'PTY is not supported on this platform',
-                style: TextStyle(fontSize: 13, color: AppColors.textMuted),
-              ),
-            ],
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.terminal_rounded,
+                  size: 48,
+                  color: AppColors.textMutedThemed(context),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Terminal not available',
+                  style: TextStyle(fontSize: 16, color: AppColors.textSecondaryThemed(context)),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  widget.session.error ?? 'PTY is not supported on this platform',
+                  style: TextStyle(fontSize: 13, color: AppColors.textMutedThemed(context)),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  'Shell: ${widget.session.shell}\nDir: ${widget.session.workingDirectory}',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontFamily: 'monospace',
+                    color: AppColors.textMutedThemed(context),
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
           ),
         ),
       );
