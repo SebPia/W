@@ -29,13 +29,13 @@ class Glass extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                scheme.surface.withOpacity(opacity * 1.2),
-                scheme.surface.withOpacity(opacity),
+                scheme.surface.withValues(alpha: opacity * 1.2),
+                scheme.surface.withValues(alpha: opacity),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            border: Border.all(color: scheme.outlineVariant.withOpacity(0.3)),
+            border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.3)),
           ),
           padding: padding,
           child: child,

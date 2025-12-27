@@ -106,7 +106,7 @@ class _GitIntegrationScreenState extends ConsumerState<GitIntegrationScreen>
 
           // Info Card
           Card(
-            color: AppColors.surfaceHover.withOpacity(0.3),
+            color: AppColors.surfaceHover.withValues(alpha: 0.3),
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Column(
@@ -321,11 +321,11 @@ class _GitIntegrationScreenState extends ConsumerState<GitIntegrationScreen>
     return Container(
       decoration: BoxDecoration(
         color: isAuthenticated
-            ? AppColors.accentGreen.withOpacity(0.1)
+            ? AppColors.accentGreen.withValues(alpha: 0.1)
             : AppColors.surface,
         border: Border.all(
           color: isAuthenticated
-              ? AppColors.accentGreen.withOpacity(0.5)
+              ? AppColors.accentGreen.withValues(alpha: 0.5)
               : AppColors.border,
           width: 1,
         ),

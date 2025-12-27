@@ -798,7 +798,7 @@ class _FileManagerScreenState extends State<FileManagerScreen> {
           if (_error != null)
             Container(
               width: double.infinity,
-              color: Colors.red.withOpacity(0.1),
+              color: Colors.red.withValues(alpha: 0.1),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
                 children: [

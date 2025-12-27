@@ -51,7 +51,7 @@ class SoftwareScreen extends ConsumerWidget {
                               color: Theme.of(context)
                                   .colorScheme
                                   .onSurface
-                                  .withOpacity(0.7),
+                                  .withValues(alpha: 0.7),
                             ),
                       ),
                     ],
@@ -249,7 +249,7 @@ class _PluginCard extends ConsumerWidget {
                               color: Theme.of(context)
                                   .colorScheme
                                   .onSurface
-                                  .withOpacity(0.5),
+                                  .withValues(alpha: 0.5),
                             ),
                           ),
                         ],
@@ -271,7 +271,7 @@ class _PluginCard extends ConsumerWidget {
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withOpacity(0.7),
+                        .withValues(alpha: 0.7),
                     height: 1.4,
                   ),
                   maxLines: 2,
@@ -542,7 +542,7 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                           color: Theme.of(context)
                               .colorScheme
                               .onSurface
-                              .withOpacity(0.7),
+                              .withValues(alpha: 0.7),
                         ),
                       ),
                     ],
@@ -555,7 +555,7 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withOpacity(0.5),
+                        .withValues(alpha: 0.5),
                   ),
                 ),
               ],
@@ -586,7 +586,7 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withOpacity(0.5)),
+                        .withValues(alpha: 0.5)),
                 filled: true,
                 fillColor: Theme.of(context).scaffoldBackgroundColor,
                 border: OutlineInputBorder(
@@ -605,7 +605,7 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withOpacity(0.5)),
+                        .withValues(alpha: 0.5)),
               ),
               onChanged: (value) {
                 final formatted = _formatLicenseKey(value);
@@ -640,7 +640,7 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withOpacity(0.5)),
+                        .withValues(alpha: 0.5)),
                 filled: true,
                 fillColor: Theme.of(context).scaffoldBackgroundColor,
                 border: OutlineInputBorder(
@@ -659,7 +659,7 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withOpacity(0.5)),
+                        .withValues(alpha: 0.5)),
               ),
               keyboardType: TextInputType.emailAddress,
             ),
@@ -738,7 +738,7 @@ class _LicenseActivationDialogState extends State<LicenseActivationDialog> {
                           color: Theme.of(context)
                               .colorScheme
                               .onSurface
-                              .withOpacity(0.7)),
+                              .withValues(alpha: 0.7)),
                     ),
                   ),
                 ),

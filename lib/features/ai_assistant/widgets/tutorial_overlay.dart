@@ -84,7 +84,7 @@ class TutorialOverlay extends ConsumerWidget {
               Text(
                 step.description,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.9),
+                  color: Colors.white.withValues(alpha: 0.9),
                   fontSize: 15,
                   height: 1.5,
                 ),

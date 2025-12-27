@@ -80,7 +80,7 @@ class _ContextHintState extends State<ContextHint>
               constraints: const BoxConstraints(maxWidth: 250),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.purple.withOpacity(0.95),
+                color: Colors.purple.withValues(alpha: 0.95),
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
@@ -165,7 +165,7 @@ class HighlightedWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             boxShadow: [
               BoxShadow(
-                color: Colors.purple.withOpacity(0.3),
+                color: Colors.purple.withValues(alpha: 0.3),
                 blurRadius: 20,
                 spreadRadius: 5,
               ),
@@ -271,7 +271,7 @@ class _AnimatedPointerState extends State<AnimatedPointer>
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.purple.withOpacity(0.5),
+                      color: Colors.purple.withValues(alpha: 0.5),
                       blurRadius: 10,
                       spreadRadius: 2,
                     ),

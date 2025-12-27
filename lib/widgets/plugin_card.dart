@@ -254,7 +254,7 @@ class _PluginCardState extends ConsumerState<PluginCard> {
                     width: 48,
                     height: 48,
                     decoration: BoxDecoration(
-                      color: AppColors.accentBlue.withOpacity(0.1),
+                      color: AppColors.accentBlue.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(
@@ -285,7 +285,7 @@ class _PluginCardState extends ConsumerState<PluginCard> {
                                   vertical: 2,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.warning.withOpacity(0.2),
+                                  color: AppColors.warning.withValues(alpha: 0.2),
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: const Text(
@@ -319,8 +319,8 @@ class _PluginCardState extends ConsumerState<PluginCard> {
                       ),
                       decoration: BoxDecoration(
                         color: widget.plugin.isActive
-                            ? AppColors.success.withOpacity(0.2)
-                            : AppColors.textMuted.withOpacity(0.2),
+                            ? AppColors.success.withValues(alpha: 0.2)
+                            : AppColors.textMuted.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -385,7 +385,7 @@ class _PluginCardState extends ConsumerState<PluginCard> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppColors.success.withOpacity(0.1),
+                    color: AppColors.success.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
@@ -486,7 +486,7 @@ class _PluginCardState extends ConsumerState<PluginCard> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border.withOpacity(0.5)),
+        border: Border.all(color: AppColors.border.withValues(alpha: 0.5)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

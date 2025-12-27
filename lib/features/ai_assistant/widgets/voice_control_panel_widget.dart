@@ -62,7 +62,7 @@ class _VoiceControlPanelWidgetState
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -150,13 +150,13 @@ class _VoiceControlPanelWidgetState
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: _isListening
-                      ? Colors.red.withOpacity(0.2)
-                      : Colors.grey.withOpacity(0.1),
+                      ? Colors.red.withValues(alpha: 0.2)
+                      : Colors.grey.withValues(alpha: 0.1),
                   boxShadow: _isListening
                       ? [
                           BoxShadow(
-                            color: Colors.red.withOpacity(
-                              0.3 * _pulseController.value,
+                            color: Colors.red.withValues(
+                              alpha: 0.3 * _pulseController.value,
                             ),
                             blurRadius: 20 + (20 * _pulseController.value),
                             spreadRadius: 5 * _pulseController.value,
@@ -349,7 +349,7 @@ class _VoiceControlPanelWidgetState
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: categoryColor.withOpacity(0.2),
+          backgroundColor: categoryColor.withValues(alpha: 0.2),
           child: Icon(categoryIcon, color: categoryColor, size: 20),
         ),
         title: Text(
