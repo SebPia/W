@@ -88,8 +88,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             AppContext(
               currentRoute: '/dashboard',
               currentScreen: 'Dashboard',
-              const QuickHelpButton(),
-              const SizedBox(width: 8),
               screenData: {
                 'serviceInfo': info,
                 'loading': _loading,

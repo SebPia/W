@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'ai_assistant_provider.dart';
-import 'widgets/ai_overlay.dart';
-import 'services/tutorial_manager.dart';
-import 'models/app_context.dart';
+import '../ai_assistant_provider.dart';
+import 'ai_overlay.dart';
+import '../services/tutorial_manager.dart';
+import '../models/app_context.dart';
 
 /// Floating tutorial overlay
 class TutorialOverlay extends ConsumerWidget {

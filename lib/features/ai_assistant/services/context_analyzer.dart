@@ -99,7 +99,8 @@ class ContextAnalyzer {
   }
 
   List<AISuggestion> _getProjectsSuggestions(AppContext context) {
-    final hasProjects = (context.screenData['projectCount'] as int?) ?? 0 > 0;
+    final projectCount = (context.screenData['projectCount'] as int?) ?? 0;
+    final hasProjects = projectCount > 0;
 
     if (!hasProjects) {
       return [
