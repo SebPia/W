@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import '../widgets/project_templates_widget.dart';
 import '../widgets/security_scanner_widget.dart';
+import '../widgets/documentation_generator_widget.dart';
+import '../widgets/cicd_assistant_widget.dart';
+import '../widgets/testing_framework_widget.dart';
+import '../widgets/database_manager_widget.dart';
 
 class AIToolsScreen extends StatefulWidget {
   const AIToolsScreen({super.key});
@@ -145,6 +149,14 @@ class _AIToolsScreenState extends State<AIToolsScreen> {
         return const ProjectTemplatesWidget();
       case 'security':
         return const SecurityScannerWidget();
+      case 'documentation':
+        return const DocumentationGeneratorWidget();
+      case 'cicd':
+        return const CICDAssistantWidget();
+      case 'testing':
+        return const TestingFrameworkWidget();
+      case 'database':
+        return const DatabaseManagerWidget();
       default:
         return Center(child: Text('${selectedTool.name} - Coming soon!'));
     }
