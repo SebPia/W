@@ -330,7 +330,7 @@ class _DatabaseManagerWidgetState extends State<DatabaseManagerWidget> with Sing
               ),
               child: TextField(
                 maxLines: null,
-                expando: true,
+                
                 style: const TextStyle(color: Colors.white, fontFamily: 'monospace'),
                 decoration: const InputDecoration(
                   hintText: 'SELECT * FROM users WHERE id = 1;',
