@@ -323,10 +323,8 @@ class _PluginCard extends ConsumerWidget {
       PluginCategory.development => AppColors.categoryDevelopment,
       PluginCategory.fileTools => AppColors.categoryFileTools,
       PluginCategory.security => AppColors.categorySecurity,
-      // TODO: Handle this case.
-      PluginCategory.collaboration => throw UnimplementedError(),
-      // TODO: Handle this case.
-      PluginCategory.content => throw UnimplementedError(),
+      PluginCategory.collaboration => AppColors.accentPurple,
+      PluginCategory.content => AppColors.accentOrange,
     };
   }
 

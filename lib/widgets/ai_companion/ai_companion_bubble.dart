@@ -61,7 +61,7 @@ class _AICompanionBubbleState extends ConsumerState<AICompanionBubble>
   void _toggleExpanded() {
     final current = ref.read(aiCompanionExpandedProvider);
     ref.read(aiCompanionExpandedProvider.notifier).state = !current;
-    
+
     if (!current) {
       // Expanding
       setState(() {
@@ -171,7 +171,7 @@ class _AICompanionBubbleState extends ConsumerState<AICompanionBubble>
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeOutCubic,
       width: 380,
-      constraints: const BoxConstraints(maxHeight: 520),
+      height: 520,
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
@@ -185,20 +185,19 @@ class _AICompanionBubbleState extends ConsumerState<AICompanionBubble>
         ],
       ),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         children: [
           // Header with tabs
           _buildHeader(),
 
           // Tab content
-          Flexible(
+          Expanded(
             child: TabBarView(
               controller: _tabController,
               children: [
                 // Chat tab
                 Column(
                   children: [
-                    Flexible(
+                    Expanded(
                       child: companion.hasSuggestion
                           ? _buildSuggestionView(companion)
                           : _buildChatView(companion),
@@ -443,33 +442,37 @@ class _AICompanionBubbleState extends ConsumerState<AICompanionBubble>
       child: Row(
         children: [
           Expanded(
-            child: TextField(
-              controller: _chatController,
-              style: TextStyle(fontSize: 13, color: AppColors.textPrimary),
-              decoration: InputDecoration(
-                hintText: 'Ask something...',
-                hintStyle: TextStyle(fontSize: 13, color: AppColors.textMuted),
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
-                  borderSide: BorderSide(color: AppColors.border),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
-                  borderSide: BorderSide(
-                    color: AppColors.border.withValues(alpha: 0.3),
+            child: Material(
+              color: Colors.transparent,
+              child: TextField(
+                controller: _chatController,
+                style: TextStyle(fontSize: 13, color: AppColors.textPrimary),
+                decoration: InputDecoration(
+                  hintText: 'Ask something...',
+                  hintStyle:
+                      TextStyle(fontSize: 13, color: AppColors.textMuted),
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    borderSide: BorderSide(color: AppColors.border),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    borderSide: BorderSide(
+                      color: AppColors.border.withValues(alpha: 0.3),
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    borderSide: BorderSide(color: AppColors.accentBlue),
                   ),
                 ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
-                  borderSide: BorderSide(color: AppColors.accentBlue),
-                ),
+                onSubmitted: _sendMessage,
               ),
-              onSubmitted: _sendMessage,
             ),
           ),
           const SizedBox(width: 8),
