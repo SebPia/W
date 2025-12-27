@@ -87,6 +87,7 @@ dependencies:
   shelf_web_socket: ^2.0.0
   network_info_plus: ^6.0.0
   image: ^4.2.0
+  provider: ^6.1.5+1
 
 dev_dependencies:
   flutter_test:

@@ -7,6 +7,7 @@ import '../features/files/providers/file_service_provider.dart';
 import '../features/settings/providers/settings_providers.dart';
 import '../features/plugins/providers/plugin_providers.dart';
 import '../features/settings/providers/ai_configured_provider.dart';
+import '../features/ai_assistant/screens/ai_tools_screen.dart';
 import '../screens/dashboard_screen.dart';
 import '../screens/file_manager_screen.dart';
 import '../screens/software_screen.dart';
@@ -100,6 +101,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/passwords',
             pageBuilder: (context, state) {
               return const NoTransitionPage(child: PasswordManagerScreen());
+            },
+          ),
+          // AI Tools
+          GoRoute(
+            path: '/ai-tools',
+            pageBuilder: (context, state) {
+              return const NoTransitionPage(child: AIToolsScreen());
             },
           ),
           // App Launcher Configuration
